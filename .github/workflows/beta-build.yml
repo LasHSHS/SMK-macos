@@ -1,0 +1,30 @@
+# BETA / UNTESTED — maintainer has not verified this artifact.
+name: Beta macOS build (untested)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*-beta*"
+
+jobs:
+  macos-beta:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build (beta)
+        run: |
+          chmod +x build_smk_unix.sh scripts/fetch_ffmpeg.sh
+          ./build_smk_unix.sh
+      - name: Zip
+        run: |
+          cd dist
+          mv smd "SMK-macos-arm64-v0.1.0-BETA-UNTESTED"
+          zip -r "../SMK-macos-arm64-v0.1.0-BETA-UNTESTED.zip" "SMK-macos-arm64-v0.1.0-BETA-UNTESTED"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SMK-macos-arm64-BETA-UNTESTED
+          path: SMK-macos-arm64-v0.1.0-BETA-UNTESTED.zip
