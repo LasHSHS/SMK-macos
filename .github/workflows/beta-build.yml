@@ -22,9 +22,9 @@ jobs:
       - name: Zip
         run: |
           cd dist
-          mv smd "SMK-macos-arm64-v0.1.0-BETA-UNTESTED"
-          zip -r "../SMK-macos-arm64-v0.1.0-BETA-UNTESTED.zip" "SMK-macos-arm64-v0.1.0-BETA-UNTESTED"
+          mv smd "SMK-macos-arm64-v0.1.1-BETA-UNTESTED"
+          zip -r "../SMK-macos-arm64-v0.1.1-BETA-UNTESTED.zip" "SMK-macos-arm64-v0.1.1-BETA-UNTESTED"
       - uses: actions/upload-artifact@v4
         with:
           name: SMK-macos-arm64-BETA-UNTESTED
-          path: SMK-macos-arm64-v0.1.0-BETA-UNTESTED.zip
+          path: SMK-macos-arm64-v0.1.1-BETA-UNTESTED.zip
